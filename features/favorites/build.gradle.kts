@@ -16,6 +16,7 @@ kotlin {
             implementation(project(":core:ui"))
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
             implementation("io.insert-koin:koin-core:4.1.1")
+            implementation("io.insert-koin:koin-core-viewmodel:4.1.1")
             implementation("org.jetbrains.compose.runtime:runtime:1.11.1")
             implementation("org.jetbrains.compose.foundation:foundation:1.11.1")
             implementation("org.jetbrains.compose.material3:material3:1.9.0")

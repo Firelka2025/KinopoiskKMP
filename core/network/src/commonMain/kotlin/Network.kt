@@ -47,4 +47,3 @@ fun networkModule(key: String) = module {
     }
     single<Remote> { KinopoiskApi(key, get()) }
 }
-

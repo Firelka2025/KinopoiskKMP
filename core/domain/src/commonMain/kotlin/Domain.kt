@@ -1,10 +1,5 @@
 package cinema.domain
 
-data class Film(
-    val id: Int, val title: String, val year: Int?, val poster: String?,
-    val rating: Double?, val description: String? = null, val favorite: Boolean = false
-)
-data class Page(val films: List<Film>, val totalPages: Int)
 interface Remote {
     suspend fun page(number: Int): Page
     suspend fun film(id: Int): Film
@@ -27,10 +22,6 @@ val domainModule = org.koin.dsl.module {
     factory { SaveFilm(get()) }
     factory { GetFavorites(get()) }
 }
-class MissingKey : IllegalStateException()
-
-enum class Failure { KEY, GENERAL }
-fun Exception.failure() = if (this is MissingKey) Failure.KEY else Failure.GENERAL
 class SaveFilm(private val repo: Repository) {
     suspend operator fun invoke(id: Int, enabled: Boolean) = repo.save(id, enabled)
 }

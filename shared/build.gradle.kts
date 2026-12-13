@@ -20,9 +20,11 @@ kotlin {
             implementation(project(":features:detail"))
             implementation(project(":features:favorites"))
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+            implementation("io.insert-koin:koin-core:4.1.1")
             implementation("org.jetbrains.compose.runtime:runtime:1.11.1")
             implementation("org.jetbrains.compose.foundation:foundation:1.11.1")
             implementation("org.jetbrains.compose.material3:material3:1.9.0")
+            implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
         }
         commonTest.dependencies { implementation(kotlin("test")) }
     }

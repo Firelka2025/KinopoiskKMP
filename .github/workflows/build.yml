@@ -10,11 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
-      - run: bash gradlew --no-daemon :androidApp:assembleDebug :desktopApp:classes :features:main:jvmTest :core:network:jvmTest :core:db:jvmTest --stacktrace
+      - uses: gradle/actions/setup-gradle@v5
+      - run: test -f "$ANDROID_HOME/platforms/android-36/android.jar" || "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36"
+      - run: bash gradlew --no-daemon :androidApp:assembleDebug :desktopApp:classes :features:main:jvmTest :core:network:jvmTest :core:db:jvmTest --continue --max-workers=2

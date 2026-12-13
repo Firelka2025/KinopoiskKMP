@@ -42,8 +42,9 @@ def find(label):
         nodes = list(ET.fromstring(raw).iter("node"))
         for node in nodes:
             attr = node.attrib
-            if label in (attr["text"] + " " + attr["content-desc"] + " " + attr["class"]):
+            if any(word in (attr["text"] + " " + attr["content-desc"] + " " + attr["class"]) for word in label.split("|")):
                 return attr
+    print("Visible:", [(n.get("text"), n.get("class")) for n in nodes if n.get("text") or n.get("checkable") == "true"])
     raise AssertionError("Missing UI element: " + label)
 
 
@@ -81,18 +82,18 @@ def test():
     start()
     find("KP_API_KEY")
     shot("01-catalog")
-    tap("Избранное")
+    tap("Избранное|Favorites")
     find("Demo 37")
     shot("02-favorites")
     tap("Demo 37")
-    find("Убрать из избранного")
+    find("Убрать из избранного|Remove from favorites")
     shot("03-details")
-    tap("Убрать из избранного")
-    find("В избранное")
+    tap("Убрать из избранного|Remove from favorites")
+    find("В избранное|Save film")
     shot("04-removed")
-    tap("В избранное")
-    find("Убрать из избранного")
-    tap("Назад")
+    tap("В избранное|Save film")
+    find("Убрать из избранного|Remove from favorites")
+    tap("Назад|Back")
     find("Demo 37")
     width, height = map(int, shell("wm", "size").split()[-1].split("x"))
     for _ in range(16):
@@ -100,7 +101,8 @@ def test():
         time.sleep(0.35)
     find("Demo 01")
     shot("05-last-page")
-    tap("Настройки")
+    tap("Настройки|Settings")
+    shot("06-initial-settings")
     tap("English")
     find("Dark theme")
     shot("06-settings")
@@ -117,7 +119,14 @@ def test():
     tap("Settings")
     assert find("android.widget.Switch")["checked"] == "false"
     shot("09-persisted")
-    print("PASS: offline favorites, 37 rows, detail, remove/add, locale, theme, restart")
+    print("PASS: offline favorites, 37 rows, detail, remove/add, theme, restart")
+    tap("Русский")
+    shot("10-russian")
+    find("Тёмная тема")
+    tap("Готово")
+    find("Личная коллекция")
+    shot("11-localized")
+    print("PASS: Russian and English")
 
 
 try:

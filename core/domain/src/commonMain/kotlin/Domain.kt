@@ -10,7 +10,7 @@ interface Remote {
     suspend fun film(id: Int): Film
 }
 interface Repository {
-    fun favorites(): kotlinx.coroutines.flow.Flow<List<Film>>
+    fun favorites(): kotlinx.coroutines.flow.Flow<androidx.paging.PagingData<Film>>
     suspend fun save(id: Int, enabled: Boolean)
     suspend fun catalog(page: Int): Page
     suspend fun details(id: Int): Film

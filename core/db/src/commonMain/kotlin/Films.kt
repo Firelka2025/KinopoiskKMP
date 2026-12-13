@@ -1,6 +1,7 @@
 package cinema.db
 
 import androidx.room.*
+import androidx.paging.*
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import cinema.domain.*
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +24,7 @@ interface FilmDao {
     suspend fun find(id: Int): FilmEntity?
 
     @Query("SELECT * FROM films WHERE favorite = 1 ORDER BY id DESC")
-    fun favorites(): Flow<List<FilmEntity>>
+    fun favorites(): PagingSource<Int, FilmEntity>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(row: FilmEntity)
@@ -72,7 +73,9 @@ private class LocalRepository(private val remote: Remote, private val dao: FilmD
         }
         return checkNotNull(dao.find(id)).model()
     }
-    override fun favorites() = dao.favorites().map { rows -> rows.map { it.model() } }
+    override fun favorites() = Pager(PagingConfig(pageSize = 20, initialLoadSize = 20, enablePlaceholders = false)) {
+        dao.favorites()
+    }.flow.map { rows -> rows.map { it.model() } }
     override suspend fun save(id: Int, enabled: Boolean) = dao.favorite(id, enabled)
 }
 

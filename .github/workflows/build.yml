@@ -18,3 +18,23 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - run: test -f "$ANDROID_HOME/platforms/android-36/android.jar" || "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36"
       - run: bash gradlew --no-daemon :androidApp:assembleDebug :desktopApp:classes :features:main:jvmTest :core:network:jvmTest :core:db:jvmTest --continue --max-workers=2
+      - name: Check Desktop window on a virtual display
+        run: |
+          xvfb-run -a bash -eu -c '
+            bash gradlew :desktopApp:run --max-workers=2 > "$RUNNER_TEMP/desktop.log" 2>&1 &
+            runner=$!
+            trap "kill $runner 2>/dev/null || true" EXIT
+            for attempt in {1..100}; do
+              if xwininfo -root -tree | grep -q "FilmDeck"; then
+                sleep 5
+                if kill -0 "$runner" && xwininfo -root -tree | grep -q "FilmDeck"; then
+                  echo "FilmDeck window opened"
+                  exit 0
+                fi
+              fi
+              kill -0 "$runner" || break
+              sleep 2
+            done
+            tail -100 "$RUNNER_TEMP/desktop.log"
+            exit 1
+          '

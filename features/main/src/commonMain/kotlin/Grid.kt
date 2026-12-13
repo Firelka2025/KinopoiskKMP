@@ -1,4 +1,6 @@
 package cinema.main
+import cinema.resources.*
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,6 +16,6 @@ import androidx.compose.ui.unit.dp
             TextButton(onClick = { open(film.id) }) { Text(film.title) }
         }
         if (state.busy) item { CircularProgressIndicator() }
-        if (state.failure != null) item { Button(onClick = load) { Text("Повторить") } }
+        if (state.failure != null) item { Button(onClick = load) { Text(stringResource(Res.string.retry)) } }
     }
 }

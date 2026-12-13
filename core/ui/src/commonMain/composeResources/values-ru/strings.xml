@@ -1,0 +1,27 @@
+<resources>
+    <string name="catalog">Каталог</string>
+    <string name="favorites">Избранное</string>
+    <string name="back">Назад</string>
+    <string name="save">В избранное</string>
+    <string name="remove">Убрать из избранного</string>
+    <string name="retry">Повторить</string>
+    <string name="key_needed">Добавьте KP_API_KEY в настройки Gradle и перезапустите приложение.</string>
+    <string name="failed">Не удалось загрузить данные. Проверьте подключение и ключ API.</string>
+    <string name="empty">Здесь будут ваши фильмы</string>
+    <string name="offline">Сохранённые фильмы можно открывать без интернета.</string>
+    <string name="summary">О фильме</string>
+    <string name="no_summary">Описание недоступно.</string>
+    <string name="no_results">Фильмы не найдены</string>
+    <string name="settings">Настройки</string>
+    <string name="language">Язык интерфейса</string>
+    <string name="dark">Тёмная тема</string>
+    <string name="done">Готово</string>
+    <string name="pick">Выберите фильм</string>
+    <string name="poster">Постер недоступен</string>
+    <string name="load_more">Показать ещё</string>
+    <string name="rating">Рейтинг Кинопоиска</string>
+    <string name="saved_error">Не удалось прочитать избранное.</string>
+    <string name="more">Открыть каталог</string>
+    <string name="now">Подборка фильмов</string>
+    <string name="library">Личная коллекция</string>
+</resources>

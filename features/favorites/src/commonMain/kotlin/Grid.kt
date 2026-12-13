@@ -1,4 +1,6 @@
 package cinema.favorites
+import cinema.resources.*
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*

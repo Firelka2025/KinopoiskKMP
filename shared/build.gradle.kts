@@ -27,10 +27,10 @@ kotlin {
             implementation("org.jetbrains.compose.foundation:foundation:1.11.1")
             implementation("org.jetbrains.compose.material3:material3:1.9.0")
             implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
+            implementation("org.jetbrains.compose.components:components-resources:1.11.1")
             implementation("org.jetbrains.androidx.navigation3:navigation3-ui:1.1.1")
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.10.0")
             implementation("androidx.paging:paging-common:3.4.0")
-            implementation("androidx.paging:paging-compose:3.4.0")
         }
         commonTest.dependencies { implementation(kotlin("test")) }
     }

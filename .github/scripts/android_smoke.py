@@ -42,6 +42,8 @@ def find(label):
         nodes = list(ET.fromstring(raw).iter("node"))
         for node in nodes:
             attr = node.attrib
+            if label == "theme-switch" and attr.get("checkable") == "true":
+                return attr
             if any(word in (attr["text"] + " " + attr["content-desc"] + " " + attr["class"]) for word in label.split("|")):
                 return attr
     print("Visible:", [(n.get("text"), n.get("class")) for n in nodes if n.get("text") or n.get("checkable") == "true"])
@@ -106,7 +108,8 @@ def test():
     tap("English")
     find("Dark theme")
     shot("06-settings")
-    tap("android.widget.Switch")
+    tap("theme-switch")
+    assert find("theme-switch")["checked"] == "false"
     tap("Done")
     find("My library")
     shot("07-light")
@@ -117,7 +120,7 @@ def test():
     find("Demo 37")
     shot("08-restart")
     tap("Settings")
-    assert find("android.widget.Switch")["checked"] == "false"
+    assert find("theme-switch")["checked"] == "false"
     shot("09-persisted")
     print("PASS: offline favorites, 37 rows, detail, remove/add, theme, restart")
     tap("Русский")

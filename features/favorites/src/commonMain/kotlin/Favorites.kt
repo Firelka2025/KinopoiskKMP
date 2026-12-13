@@ -1,10 +1,12 @@
 package cinema.favorites
 import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
+import androidx.lifecycle.viewModelScope
+import cinema.domain.*
+import kotlinx.coroutines.flow.*
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
-class FavoritesModel : ViewModel() {
-    val state = MutableStateFlow<List<cinema.domain.Film>>(emptyList())
+class FavoritesModel(read: GetFavorites) : ViewModel() {
+    val state = read().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 }
-val favoritesModule = module { viewModel { FavoritesModel() } }
+val favoritesModule = module { viewModel { FavoritesModel(get()) } }

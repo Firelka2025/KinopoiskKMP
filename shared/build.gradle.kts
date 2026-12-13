@@ -19,6 +19,7 @@ kotlin {
             implementation(project(":features:main"))
             implementation(project(":features:detail"))
             implementation(project(":features:favorites"))
+            implementation(project(":core:ui"))
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
             implementation("io.insert-koin:koin-core:4.1.1")
             implementation("org.jetbrains.compose.runtime:runtime:1.11.1")

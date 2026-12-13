@@ -29,7 +29,7 @@ class MainModel(private val catalog: GetCatalog) : ViewModel() {
         val number = old.next ?: return
         if (old.busy || !current.compareAndSet(old, old.copy(busy = true, failure = null))) return
         viewModelScope.launch {
-            try { current.value = old.added(catalog(number), number).copy(next = null) }
+            try { current.value = old.added(catalog(number), number) }
             catch (e: CancellationException) { throw e }
             catch (e: Exception) { current.value = old.copy(failure = e.failure()) }
         }

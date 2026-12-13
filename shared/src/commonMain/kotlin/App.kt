@@ -40,6 +40,9 @@ import org.koin.core.parameter.parametersOf
                 LazyVerticalGrid(GridCells.Adaptive(180.dp)) {
                     items(films.size) { index ->
                         val film = films[index]
+                        if (!library && index >= films.size - 4 && state.failure == null) {
+                            LaunchedEffect(state.next) { main.loadNextPage() }
+                        }
                         TextButton(onClick = { selected = film.id }) { Text(film.title) }
                     }
                     if (!library && state.busy) item { CircularProgressIndicator() }

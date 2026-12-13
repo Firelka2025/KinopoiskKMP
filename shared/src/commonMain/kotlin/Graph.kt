@@ -7,5 +7,5 @@ import cinema.network.networkModule
 import org.koin.dsl.koinApplication
 
 internal fun initKoin(key: String) = koinApplication {
-    modules(networkModule(key), domainModule, mainModule, detailModule, favoritesModule)
+    modules(networkModule(key), cinema.db.databaseModule, domainModule, mainModule, detailModule, favoritesModule)
 }.koin

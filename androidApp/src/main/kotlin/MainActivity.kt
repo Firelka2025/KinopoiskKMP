@@ -7,6 +7,7 @@ import cinema.App
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        cinema.configure(applicationContext)
         setContent { App(BuildConfig.KP_API_KEY) }
     }
 }

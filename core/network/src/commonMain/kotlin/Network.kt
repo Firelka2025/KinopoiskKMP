@@ -46,10 +46,5 @@ fun networkModule(key: String) = module {
         }
     }
     single<Remote> { KinopoiskApi(key, get()) }
-    single<Repository> { OnlineRepository(get()) }
 }
 
-private class OnlineRepository(private val remote: Remote) : Repository {
-    override suspend fun catalog(page: Int) = remote.page(page)
-    override suspend fun details(id: Int) = remote.film(id)
-}

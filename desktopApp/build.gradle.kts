@@ -10,3 +10,5 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.10.2")
 }
 compose.desktop { application { mainClass = "cinema.MainKt" } }
+val apiKey = providers.gradleProperty("KP_API_KEY").orElse(providers.environmentVariable("KP_API_KEY")).orElse("")
+tasks.withType<JavaExec>().configureEach { environment("KP_API_KEY", apiKey.get()) }

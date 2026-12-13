@@ -23,3 +23,4 @@ val domainModule = org.koin.dsl.module {
     factory { GetCatalog(get()) }
     factory { GetFilm(get()) }
 }
+class MissingKey : IllegalStateException()

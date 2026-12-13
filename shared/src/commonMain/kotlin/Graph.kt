@@ -3,7 +3,9 @@ import cinema.main.mainModule
 import cinema.detail.detailModule
 import cinema.favorites.favoritesModule
 import cinema.domain.domainModule
-import org.koin.core.context.startKoin
-fun initKoin() = startKoin {
-    modules(domainModule, mainModule, detailModule, favoritesModule)
-}
+import cinema.network.networkModule
+import org.koin.dsl.koinApplication
+
+internal fun initKoin(key: String) = koinApplication {
+    modules(networkModule(key), domainModule, mainModule, detailModule, favoritesModule)
+}.koin

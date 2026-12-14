@@ -83,6 +83,7 @@ def test():
     seed()
     start()
     find("KP_API_KEY")
+    find("Подборка фильмов")
     shot("01-catalog")
     tap("Избранное|Favorites")
     find("Demo 37")
@@ -129,7 +130,14 @@ def test():
     tap("Готово")
     find("Личная коллекция")
     shot("11-localized")
-    print("PASS: Russian and English")
+    time.sleep(1)
+    shell("am", "force-stop", APP)
+    start()
+    find("Подборка фильмов")
+    tap("Избранное")
+    find("Личная коллекция")
+    shot("12-russian-restart")
+    print("PASS: RU to EN to RU, both locales persisted across restarts")
 
 
 try:

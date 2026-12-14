@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 2,
-    "identityHash": "filmdeck_schema_v2",
+    "identityHash": "4e8ed662837911930c3b8d0df5ea2557",
     "entities": [
       {
         "tableName": "films",
@@ -23,26 +23,22 @@
           {
             "fieldPath": "year",
             "columnName": "year",
-            "affinity": "INTEGER",
-            "notNull": false
+            "affinity": "INTEGER"
           },
           {
             "fieldPath": "poster",
             "columnName": "poster",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "rating",
             "columnName": "rating",
-            "affinity": "REAL",
-            "notNull": false
+            "affinity": "REAL"
           },
           {
             "fieldPath": "description",
             "columnName": "description",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "favorite",
@@ -57,15 +53,12 @@
           "columnNames": [
             "id"
           ]
-        },
-        "indices": [],
-        "foreignKeys": []
+        }
       }
     ],
-    "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'filmdeck_schema_v2')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4e8ed662837911930c3b8d0df5ea2557')"
     ]
   }
 }

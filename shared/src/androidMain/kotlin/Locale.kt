@@ -12,8 +12,11 @@ internal actual fun writeOption(name: String, value: String) { prefs.edit().putS
 @Composable internal actual fun Localized(code: String, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val system = LocalConfiguration.current
-    val config = remember(code, system) {
-        Configuration(system).apply { setLocale(Locale.forLanguageTag(code)) }
+    val locale = remember(code) { Locale.forLanguageTag(code) }
+    // Compose Resources also reads the process locale on Android.
+    if (Locale.getDefault() != locale) Locale.setDefault(locale)
+    val config = remember(locale, system) {
+        Configuration(system).apply { setLocale(locale) }
     }
     val localized = remember(context, config) { context.createConfigurationContext(config) }
     CompositionLocalProvider(LocalContext provides localized, LocalConfiguration provides config) {

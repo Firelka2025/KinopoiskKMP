@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [verify-labs]
+        ref: [lab-1, lab-2, lab-3, lab-4, lab-5, lab-6, lab-7, lab-8, lab-9]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -25,8 +25,11 @@ jobs:
         with:
           cache-read-only: true
       - run: test -f "$ANDROID_HOME/platforms/android-36/android.jar" || "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36"
-      - name: Compile both targets and validate migration
+      - name: Build APK and Desktop JAR
+        run: bash gradlew :androidApp:assembleDebug :desktopApp:jar --max-workers=2 --continue
+      - name: Validate migration and exported schemas
+        if: hashFiles('core/db/src/jvmTest/kotlin/MigrationTest.kt') != ''
         run: |
-          bash gradlew :androidApp:assembleDebug :desktopApp:classes :core:db:jvmTest --max-workers=2 --continue
+          bash gradlew :core:db:jvmTest --max-workers=2 --continue
           grep -h 'testcase name="versionOneUpgrades' core/db/build/test-results/jvmTest/TEST-*.xml
           git diff --exit-code -- core/db/schemas

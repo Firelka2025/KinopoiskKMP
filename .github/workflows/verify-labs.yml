@@ -11,11 +11,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [lab-1, lab-2, lab-3, schema]
+        ref: [verify-labs]
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ matrix.ref == 'schema' && 'main' || matrix.ref }}
+          ref: ${{ matrix.ref }}
           persist-credentials: false
       - uses: actions/setup-java@v5
         with:
@@ -25,32 +25,8 @@ jobs:
         with:
           cache-read-only: true
       - run: test -f "$ANDROID_HOME/platforms/android-36/android.jar" || "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36"
-      - if: matrix.ref != 'schema'
-        run: bash gradlew :androidApp:assembleDebug :desktopApp:classes --continue --max-workers=2
-      - if: matrix.ref == 'schema'
-        name: Rebuild v1 from pre-favorites columns and export both Room schemas
+      - name: Compile both targets and validate migration
         run: |
-          src=core/db/src/commonMain/kotlin/Films.kt
-          dir=core/db/schemas/cinema.db.FilmDatabase
-          mv "$dir" "$RUNNER_TEMP/previous"
-          mkdir -p "$dir"
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path('core/db/src/commonMain/kotlin/Films.kt')
-          s=p.read_text()
-          s=s[:s.index('    @ColumnInfo')] + ')\n\n@Dao\ninterface FilmDao {\n    @Query("SELECT * FROM films WHERE id = :id")\n    suspend fun find(id: Int): FilmEntity?\n}\n\n@Database(entities = [FilmEntity::class], version = 1, exportSchema = true)\n' + s[s.index('@ConstructedBy'):s.index('private class LocalRepository')]
-          p.write_text(s)
-          PY
-          bash gradlew :core:db:compileKotlinJvm --max-workers=2
-          find core/db -name 1.json
-          test -f "$dir/1.json" || cp "$(find core/db/build -name 1.json | head -1)" "$dir/1.json"
-          git restore -- "$src"
-          bash gradlew :core:db:clean :core:db:compileKotlinJvm --max-workers=2
-          test -f "$dir/2.json" || cp "$(find core/db/build -name 2.json | head -1)" "$dir/2.json"
-          for version in 1 2; do echo "SCHEMA$version=$(base64 -w0 "$dir/$version.json")"; done
-      - if: matrix.ref == 'schema'
-        uses: actions/upload-artifact@v4
-        with:
-          name: Room-schemas
-          path: core/db/schemas
-          retention-days: 5
+          bash gradlew :androidApp:assembleDebug :desktopApp:classes :core:db:jvmTest --max-workers=2 --continue
+          grep -h 'testcase name="versionOneUpgrades' core/db/build/test-results/jvmTest/TEST-*.xml
+          git diff --exit-code -- core/db/schemas
